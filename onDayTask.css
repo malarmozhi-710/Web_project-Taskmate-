@@ -1,0 +1,350 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: transparent;
+  color: var(--text);
+}
+
+.dashboard {
+  min-height: 100vh;
+  display: flex;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+  width: 230px;
+  background: linear-gradient(#8f7dea,#6247AA);
+  color: white;
+  padding: 30px;
+   flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.sidebar p {
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.sidebar nav a {
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.1s ease;;
+}
+
+.sidebar nav a:hover,.active {
+  background-color: black;
+  transform: scale(1.07);
+}
+
+.logout {
+  margin-top: 80px;
+}
+
+
+
+/* ================= MAIN ================= */
+.main {
+  flex: 1;
+  padding: 10px;
+  position: relative;
+}
+
+.main-content {
+  flex: 1;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ================= TOP BAR ================= */
+
+.top-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  box-shadow: var(--shadow);
+}
+.menu-btn {
+    background: none;
+    border: 1px solid black;
+    padding: 6px 8px;
+    color:black;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-wrap img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+}
+
+.brand-wrap h2 {
+  font-size: 23px;
+}
+
+.brand-wrap p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.reward-btn {
+  border: none;
+  background: transparent;
+  font-size: 26px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.reward-btn:hover {
+  transform: scale(1.15);
+}
+
+/* ================= CARD ================= */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-top: 15px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.card h3 {
+  margin-bottom: 18px;
+}
+
+/* ================= FORM ================= */
+
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-form input,
+.task-form select {
+  padding: 11px 12px;
+  border-radius: 10px;
+  background-color: var(--surface-solid);
+  border: 1px solid var(--border);
+  font-size: 15px;
+}
+
+.add-btn {
+  border: none;
+  background: #1D2671;          
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 11px;
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+
+.add-btn:hover {
+  background: black;
+}
+
+/* ================= TASK LIST ================= */
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.task-item {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--surface-solid);
+  transition: transform 0.2s ease;
+}
+
+.task-item:hover {
+  transform: translateY(-3px);
+}
+
+.task-title {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.task-meta {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ================= ANALOG CLOCK ================= */
+
+.clock-container {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0;
+}
+
+.clock {
+  width: 130px;
+  height: 130px;
+  border: 6px solid #1e293b;
+  border-radius: 50%;
+  position: relative;
+  background: radial-gradient(circle, #ffffff 60%, #e2e8f0 100%);
+  box-shadow: inset 0 0 8px rgba(0,0,0,0.1);
+}
+
+.hand {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0% 50%;
+  transform: rotate(90deg);
+}
+
+.hour {
+  width: 35px;
+  height: 4px;
+  background: #1e293b;
+}
+
+.minute {
+  width: 50px;
+  height: 3px;
+  background: #334155;
+}
+
+.second {
+  width: 60px;
+  height: 2px;
+  background: red;
+}
+
+.center-dot {
+  width: 12px;
+  height: 12px;
+  background: #1e293b;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ================= TASK ACTIONS ================= */
+
+.task-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.start-task-btn {
+  background: #16a34a;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.stop-task-btn {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.complete-task-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ================= COMPLETED STYLE ================= */
+
+.completed {
+  background: white;
+}
+
+.completed .task-title {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.completed .task-meta {
+  opacity: 0.6;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    transform: translateX(-100%);
+    width: 240px;
+    z-index: 20;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    width: 100%;
+    padding: 14px;
+  }
+}
+/* ================= DIGITAL CLOCK ================= */
+
+.digital-clock {
+  margin-top: 8px;
+  background: #000;
+  padding: 8px 14px;
+  border-radius: 10px;
+  box-shadow: 0 0 12px #00ffff;
+  display: inline-block;
+}
+
+.real-clock {
+  color: #00ffff;
+  font-weight: bold;
+  font-size: 16px;
+  letter-spacing: 2px;
+}

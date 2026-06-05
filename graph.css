@@ -1,0 +1,145 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: transparent;
+  color: var(--text);
+}
+.dashboard {
+  min-height: 100vh;
+  display: flex;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+  width: 230px;
+  background: linear-gradient(#8f7dea,#6247AA);
+  color: white;
+  padding: 30px;
+   flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.sidebar p {
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.sidebar nav a {
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.1s ease;;
+}
+
+.sidebar nav a:hover,.active {
+  background-color: black;
+  transform: scale(1.07);
+}
+
+.logout {
+  margin-top: 80px;
+}
+
+
+
+/* ================= MAIN ================= */
+.main {
+  flex: 1;
+  padding: 10px;
+  position: relative;
+}
+
+.main-content {
+  flex: 1;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ================= TOP BAR ================= */
+
+.top-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  box-shadow: var(--shadow);
+}
+.menu-btn {
+    background: none;
+    border: 1px solid black;
+    padding: 6px 8px;
+    color:black;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-wrap img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+}
+
+.brand-wrap h2 {
+  font-size: 23px;
+}
+
+.brand-wrap p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.reward-btn {
+  border: none;
+  background: transparent;
+  font-size: 26px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.reward-btn:hover {
+  transform: scale(1.15);
+}
+
+
+.graph-card{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 26px;
+  border-radius: 16px;
+  width: min(900px, 100%);
+  margin: auto;
+}
+
+.chart-box{
+    position:relative;
+    height:400px;
+    width:100%;
+}
+
+#taskChart{
+    width:100% !important;
+    height:100% !important;
+}

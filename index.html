@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+    <meta charset="UTF-8">
+    <title>Login</title>
+
+    <link rel="icon" href="logo.png">
+    <link rel="stylesheet" href="login.css">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <h2 class="form-title">Login</h2>
+
+    <form id="LoginForm" class="form login-form" action="informational.html">
+        <input id="loginUsername" type="text" class="input-field" placeholder="Username" required>
+        <br>
+        <input id="loginPassword" type="password" class="input-field" placeholder="Password" required>
+
+        <p class="forgot">Forgot password?</p>
+
+        <button type="submit" class="btn">Login</button>
+
+        <br><br>
+        <hr>
+
+        <p class="social-text">or login with social platform</p>
+
+        <div class="social-icons">
+            <a href="#" class="social-icon google">
+                <i class="fab fa-google"></i>
+            </a>
+            <a href="#" class="social-icon github">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="#" class="social-icon linkedin">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+        </div>
+    </form>
+    <script>
+      document.getElementById("LoginForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        window.location.href = "informational.html";
+      });
+    </script>
+</body>
+</html>

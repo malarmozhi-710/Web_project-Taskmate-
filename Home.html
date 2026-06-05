@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Dashboard</title>
+
+    <link rel="icon" href="logo.png" />
+    <link rel="stylesheet" href="app-ui.css" />
+    <link rel="stylesheet" href="home.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <h1 id="welcomeMessage" style="margin-bottom:20px;"></h1>
+
+        <nav>
+          <a class="active" onclick="window.location.href='Home.html'">🏠Home</a>
+          <a onclick="window.location.href='Personal information.html'">📅Today's Tasks</a>
+          <a onclick="window.location.href='weeklytask.html'">📋Weekly Tasks</a>
+          <a onclick="window.location.href='Monthlytask.html'">🗓️Monthly Tasks</a>
+          <a onclick="window.location.href='graph.html'">📊Daily Progress</a>
+          <a onclick="window.location.href='notes.html'">📝Notes</a>
+        </nav>
+      </aside>
+
+      <!-- MAIN -->
+      <main class="main">
+        <header class="top-bar">
+          <button class="menu-btn" type="button" aria-label="Menu">&#9776;</button>
+
+          <div class="brand-wrap">
+            <img src="logo.png" alt="Task manager logo" />
+            <div>
+              <h2>Personalized Task Manager</h2>
+              <p>Plan your day and track your progress</p>
+            </div>
+          </div>
+
+          <div class="top-actions">
+            <button class="icon-btn" type="button" data-profile-btn aria-label="Profile" aria-expanded="false" title="Profile">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-4.42 0-8 2-8 4.5V21h16v-2.5C20 16 16.42 14 12 14Z"
+                />
+              </svg>
+            </button>
+
+            <button class="reward-btn icon-btn" type="button" data-rewards-btn aria-label="Rewards" title="Rewards">🏆</button>
+
+            <div class="profile-popover" id="profilePopover" hidden>
+              <div class="profile-head">
+                <button class="avatar-btn" id="avatarBtn" type="button" aria-label="Add profile photo" title="Add photo">
+                  <img id="profileAvatar" alt="Profile photo" />
+                  <span id="profileAvatarFallback" class="avatar-fallback"></span>
+                </button>
+                <div class="profile-meta">
+                  <div id="profileName" class="profile-name"></div>
+                  <div class="profile-sub">Completed: <span id="profileCompleted">0</span></div>
+                </div>
+              </div>
+
+              <div class="profile-actions">
+                <label class="theme-row" for="themeToggleSwitch">
+                  <span>Dark mode</span>
+                  <input type="checkbox" id="themeToggleSwitch" />
+                </label>
+                <a class="pop-link" href="leaderboard.html">
+                  <span>Leaderboard</span>
+                  <span class="chev">›</span>
+                </a>
+                <a class="pop-link" href="signup page.html" data-logout-link>
+                  <span>Logout</span>
+                  <span class="chev">›</span>
+                </a>
+                <input type="file" id="profilePhotoInput" accept="image/*" hidden />
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="motivation-banner">
+          <span id="typeText"></span>
+          <span class="cursor">|</span>
+        </div>
+
+        <section class="stats">
+          <div class="card blue">
+            <h4>Today's Tasks</h4>
+            <p id="dailyCount">0 Tasks</p>
+          </div>
+
+          <div class="card green">
+            <h4>This Week</h4>
+            <p id="weeklyCount">0 Tasks</p>
+          </div>
+
+          <div class="card orange">
+            <h4>This Month</h4>
+            <p id="monthlyCount">0 Tasks</p>
+          </div>
+
+          <div class="card purple">
+            <h4>Completed</h4>
+            <p id="completedCount">0 Tasks</p>
+          </div>
+        </section>
+
+        <section class="content">
+          <div class="box">
+            <h3>Today's Tasks</h3>
+            <ul id="dailyList"></ul>
+            <button type="button" onclick="window.location.href='Personal information.html'">Add Task</button>
+          </div>
+
+          <div class="box">
+            <h3>Weekly Tasks</h3>
+            <ul id="weeklyList"></ul>
+            <button type="button" onclick="window.location.href='weeklytask.html'">Add Task</button>
+          </div>
+
+          <div class="box">
+            <h3>Monthly Tasks</h3>
+            <ul id="monthlyList"></ul>
+            <button type="button" onclick="window.location.href='Monthlytask.html'">Add Task</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="userStore.js"></script>
+    <script src="ui.js"></script>
+    <script src="nav.js"></script>
+    <script src="rewards.js"></script>
+    <script src="home.js"></script>
+  </body>
+</html>

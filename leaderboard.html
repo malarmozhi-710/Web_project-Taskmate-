@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leaderboard</title>
+
+    <link rel="icon" href="logo.png" />
+    <link rel="stylesheet" href="app-ui.css" />
+    <link rel="stylesheet" href="leaderboard.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <aside class="sidebar" id="sidebar">
+        <div class="profile">
+          <h1 id="welcomeName"></h1>
+        </div>
+
+        <nav>
+          <a onclick="window.location.href='Home.html'">🏠Home</a>
+            <a onclick="window.location.href='Personal information.html'">📅Today's Tasks</a>
+            <a onclick="window.location.href='weeklytask.html'">📋Weekly Tasks</a>
+            <a onclick="window.location.href='Monthlytask.html'">🗓️Monthly Tasks</a>
+            <a onclick="window.location.href='graph.html'">📊Daily Progress</a>
+            <a onclick="window.location.href='notes.html'">📝Notes</a>
+          </nav>
+        </aside>
+
+      <main class="main-content">
+        <header class="top-bar">
+          <button class="menu-btn" type="button" aria-label="Menu">&#9776;</button>
+
+          <div class="brand-wrap">
+            <img src="logo.png" alt="Task manager logo" />
+            <div>
+              <h2>Personalized Task Manager</h2>
+              <p>Compare completed tasks across users</p>
+            </div>
+          </div>
+
+          <div class="top-actions">
+            <button class="icon-btn" type="button" data-profile-btn aria-label="Profile" aria-expanded="false" title="Profile">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-4.42 0-8 2-8 4.5V21h16v-2.5C20 16 16.42 14 12 14Z"
+                />
+              </svg>
+            </button>
+
+            <button class="reward-btn icon-btn" type="button" data-rewards-btn aria-label="Rewards" title="Rewards">🏆</button>
+
+            <div class="profile-popover" id="profilePopover" hidden>
+              <div class="profile-head">
+                <button class="avatar-btn" id="avatarBtn" type="button" aria-label="Add profile photo" title="Add photo">
+                  <img id="profileAvatar" alt="Profile photo" />
+                  <span id="profileAvatarFallback" class="avatar-fallback"></span>
+                </button>
+                <div class="profile-meta">
+                  <div id="profileName" class="profile-name"></div>
+                  <div class="profile-sub">Completed: <span id="profileCompleted">0</span></div>
+                </div>
+              </div>
+
+              <div class="profile-actions">
+                <label class="theme-row" for="themeToggleSwitch">
+                  <span>Dark mode</span>
+                  <input type="checkbox" id="themeToggleSwitch" />
+                </label>
+              
+                <a class="pop-link" href="leaderboard.html">
+                  <span>Leaderboard</span>
+                  <span class="chev">›</span>
+                </a>
+                <a class="pop-link" href="signup page.html" data-logout-link>
+                  <span>Logout</span>
+                  <span class="chev">›</span>
+                </a>
+                <input type="file" id="profilePhotoInput" accept="image/*" hidden />
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="leaderboard-wrap">
+          <h2>Leaderboard</h2>
+
+          <table class="lb-table" aria-label="Leaderboard table">
+            <thead>
+              <tr>
+                <th class="lb-rank">Rank</th>
+                <th>User</th>
+                <th class="lb-score">Completed</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody"></tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+
+    <script src="userStore.js"></script>
+    <script src="ui.js"></script>
+    <script src="nav.js"></script>
+    <script src="rewards.js"></script>
+    <script src="leaderboard.js"></script>
+  </body>
+</html>

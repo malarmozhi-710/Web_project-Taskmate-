@@ -1,0 +1,149 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Page layout */
+body {
+    min-height: 100vh;
+    background: linear-gradient(to right, #eaf3ff, #f8fbff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Form container */
+.form {
+    background: #ffffff;
+    width: 350px;
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    border-left: 8px solid #2f05a2;
+}
+
+/* Title */
+.form-title {
+    position: absolute;
+    top: 60px;
+    font-size: 28px;
+    color:black;
+    letter-spacing: 1px;
+}
+
+/* Inputs */
+.input-field {
+    width: 100%;
+    padding: 12px 14px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid black;
+    outline: none;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.input-field:focus {
+    border-color: #667eea;
+}
+
+/* Forgot password */
+.forgot {
+    text-align: right;
+    font-size: 13px;
+    color: #667eea;
+    cursor: pointer;
+    margin: 5px 0 15px;
+}
+
+.forgot:hover {
+    text-decoration: underline;
+}
+
+/* Login button */
+.btn {
+    width: 100%;
+    padding: 12px;
+    background: #667eea;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    transition: 0.1s ease;
+}
+
+.btn:hover {
+    background: black;
+    transform: scale(1.05);
+}
+
+/* Divider */
+hr {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 20px 0;
+}
+
+/* Social text */
+.social-text {
+    font-size: 14px;
+    color: #666;
+}
+
+/* Social icons container */
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+/* Social icon base */
+.social-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 20px;
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Hover effect */
+.social-icon:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+}
+
+/* Platform colors */
+.google {
+    background-color: #db4437;
+}
+
+.github {
+    background-color: #24292e;
+}
+
+.linkedin {
+    background-color: #0077b5;
+}
+
+/* Responsive */
+@media (max-width: 420px) {
+    .form {
+        width: 90%;
+    }
+
+    .form-title {
+        font-size: 24px;
+    }
+}

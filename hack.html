@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EcoRoutes - Find Your Green Path</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto;
+            background: #eef2e6;
+            color: #2d3748;
+            padding: 0;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e402f 0%, #3b7f4e 100%);
+            color: white;
+            padding: 1.8rem 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 14px;
+            box-shadow: 0 3px 16px rgba(0,0,0,0.1);
+            margin-bottom: 1.6rem;
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.35rem;
+            display: block;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 0.85rem;
+            border: 2px solid #d3dfe5;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .input-group input:focus {
+            border-color: #3b7f4e;
+            outline: none;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.6rem;
+            margin-top: 0.8rem;
+        }
+
+        .options label {
+            background: #f8fafc;
+            border: 2px solid #d3dfe5;
+            padding: 0.75rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            gap: 0.4rem;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .options label:hover {
+            border-color: #3b7f4e;
+            background: #eaf6e8;
+        }
+
+        .search-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #1e402f 0%, #3b7f4e 100%);
+            color: #ffffff;
+            font-weight: 700;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: 0.25s;
+            font-size: 1rem;
+        }
+
+        .search-btn:hover {
+            box-shadow: 0 4px 12px rgba(30, 64, 47, 0.25);
+            transform: translateY(-2px);
+        }
+
+        #result {
+            white-space: pre-wrap;
+            background: #1e1e1e;
+            color: #e1e1e1;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+
+        @media (max-width: 700px) {
+            .container { padding: 1rem; }
+            .options { grid-template-columns: repeat(1,1fr); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>🌿 EcoRoutes</h1>
+        <p>Discover eco-friendly routes for a cleaner & healthier journey</p>
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+            <h2>🧭 Route Details</h2>
+
+            <div class="input-group">
+                <label>Starting Point</label>
+                <input id="start" placeholder="Enter your starting location">
+            </div>
+
+            <div class="input-group">
+                <label>Destination</label>
+                <input id="destination" placeholder="Enter your destination">
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🌱 Route Preferences</h2>
+            <div class="options">
+                <label><input type="checkbox" class="option" value="pollution_free"> Pollution Free</label>
+                <label><input type="checkbox" class="option" value="low_traffic"> Low Traffic</label>
+                <label><input type="checkbox" class="option" value="cycling"> Cycling Route</label>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🩺 Health Considerations</h2>
+            <div class="options">
+                <label><input type="checkbox" class="health" value="asthma"> Asthma</label>
+                <label><input type="checkbox" class="health" value="heart"> Heart Condition</label>
+                <label><input type="checkbox" class="health" value="knee"> None</label>
+                <label><input type="checkbox" class="health" value="none"> Others </label>
+                
+            </div>
+        </div>
+
+        <button class="search-btn" onclick="findRoute()">Find Eco-Friendly Route</button>
+
+        <div style="margin-top: 1rem;">
+            <pre id="result"></pre>
+        </div>
+
+    </div>
+
+<script>
+async function findRoute() {
+    const start = document.getElementById('start').value;
+    const destination = document.getElementById('destination').value;
+
+    if (!start || !destination) {
+        alert("Please fill both Starting Point & Destination");
+        return;
+    }
+
+    const options = [...document.querySelectorAll(".option:checked")].map(e => e.value);
+    const health = [...document.querySelectorAll(".health:checked")].map(e => e.value);
+
+    const res = await fetch("http://localhost:3000/api/find-route", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ start, destination, options, health })
+    });
+
+    const data = await res.json();
+    document.getElementById("result").innerText = JSON.stringify(data, null, 2);
+}
+</script>
+ <script src="/JavaScript/server.js"></script>
+</body>
+</html>
+
+
+
