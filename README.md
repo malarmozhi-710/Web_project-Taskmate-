@@ -41,7 +41,7 @@ Local Storage API
 ![progress](screenshots/progress.png)
 
 ### Timer
-![timer](screenshots/timer.png)
+![timer](screenshots/Timer.png)
 
 ### Leaderboard
 ![Leaderboard](screenshots/leaderboard.png)
@@ -71,7 +71,7 @@ User Interface Design
 Problem Solving and Debugging
 🚀 Getting Started
 Clone the Repository
-git clone https://github.com/your-username/taskmate.git
+git clone https://github.com/malarmozhi-710/Web_project-Taskmate-.git
 Run the Project
 
 Simply open the index.html file in your browser.
